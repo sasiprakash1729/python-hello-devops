@@ -59,8 +59,10 @@ docker run --rm -v "${PWD}:/workspace" python:3.12-slim cat /workspace/bind-test
 # Cleanup temporary container & test file
 docker rm -f hello-vol-2
 Remove-Item bind-test.txt -ErrorAction SilentlyContinue
+'
 
-## Question 6: Docker Network
+## Question 5: Docker Volume
+
 * **Commands:**
   ```powershell
   docker network create hello-net
