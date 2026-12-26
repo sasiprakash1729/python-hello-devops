@@ -59,3 +59,17 @@ docker run --rm -v "${PWD}:/workspace" python:3.12-slim cat /workspace/bind-test
 # Cleanup temporary container & test file
 docker rm -f hello-vol-2
 Remove-Item bind-test.txt -ErrorAction SilentlyContinue
+
+## Question 6: Docker Network
+* **Commands:**
+  ```powershell
+  docker network create hello-net
+  docker run -d --name web1 --network hello-net hello-app:v2
+  docker run -d --name web2 --network hello-net hello-app:v2
+  docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
+  docker network inspect hello-net
+  docker rm -f web1 web2
+  docker run -d --name web1-def hello-app:v2
+  docker run -d --name web2-def hello-app:v2
+  docker exec web2-def python -c "import urllib.request; print(urllib.request.urlopen('http://web1-def:5000').read().decode())"
+  docker rm -f web1-def web2-def
