@@ -122,3 +122,8 @@ docker rm -f web1-def web2-def
   ansible-playbook -i ansible/inventory.ini ansible/deploy.yml
   ansible-playbook -i ansible/inventory.ini ansible/deploy.yml
   curl -i [http://127.0.0.1:5002/](http://127.0.0.1:5002/)
+
+  ## Question 12: Jenkins Pipeline
+* **Files:** `test_app.py` (uses `tmp_path` and `monkeypatch` for `DATA_DIR` isolation) and `Jenkinsfile` (`Checkout`, `Setup`, `Test`, `Deploy`, `Verify` stages; runs directly on the Jenkins host on port `5001` with `JENKINS_NODE_COOKIE=dontKillMe` and archives `app.py`, `requirements.txt`, and `version.txt`).
+* **Screenshots:** `screenshots/q12-stage-view.png`, `screenshots/q12-console-log.png`, `screenshots/q12-app-response.png`.
+* **Verification:** Triggered a second build after updating the default `GREETING` in `app.py` and confirmed the new message from `http://127.0.0.1:5001/`.
