@@ -101,3 +101,16 @@ docker rm -f web1-def web2-def
   kubectl rollout status deployment/hello-app -n capstone
   kubectl rollout history deployment/hello-app -n capstone
   kubectl rollout undo deployment/hello-app -n capstone
+
+  ## Question 10: Kubernetes Volume
+* **Manifests:** `k8s/pvc.yaml` (1 Gi `ReadWriteOnce`), `k8s/configmap.yaml` (mounted read-only at `/config`), and `k8s/deployment.yaml` (1 replica, `fsGroup: 1000`, PVC mounted at `/data`).
+* **Commands:**
+  ```bash
+  kubectl apply -f k8s/pvc.yaml -f k8s/configmap.yaml -f k8s/deployment.yaml
+  kubectl get pv,pvc -n capstone
+  URL=$(minikube service hello-service -n capstone --url)
+  curl -s "$URL"
+  kubectl delete pod -l app=hello-app -n capstone
+  kubectl wait --for=condition=ready pod -l app=hello-app -n capstone --timeout=90s
+  curl -s "$URL"
+  kubectl exec -n capstone deploy/hello-app -- cat /config/app-note.txt

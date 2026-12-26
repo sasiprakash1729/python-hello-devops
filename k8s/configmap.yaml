@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hello-config
+  namespace: capstone
+data:
+  app-note.txt: |
+    Deployed via Kubernetes ConfigMap in namespace capstone.
