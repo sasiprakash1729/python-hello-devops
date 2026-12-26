@@ -52,6 +52,7 @@ Remove-Item bind-test.txt -ErrorAction SilentlyContinue
 
 ## Question 6: Docker Network
 
+```powershell
 docker network create hello-net
 docker run -d --name web1 --network hello-net hello-app:v2
 docker run -d --name web2 --network hello-net hello-app:v2
@@ -62,7 +63,3 @@ docker run -d --name web1-def hello-app:v2
 docker run -d --name web2-def hello-app:v2
 docker exec web2-def python -c "import urllib.request; print(urllib.request.urlopen('http://web1-def:5000').read().decode())"
 docker rm -f web1-def web2-def
-
-Why name resolution fails on default bridge:
-
- User-defined bridge networks like hello-net include Docker's embedded DNS server so container names resolve to IPs automatically. The default bridge network does not provide automatic DNS resolution by container name, so http://web1-def:5000 fails to resolve.
