@@ -11,3 +11,11 @@ Add this under your Question 2 section in README.md:
 Docker image: A read-only template containing the application code, runtime, libraries, and layered filesystem needed to start software.
 
 Docker container: A runnable instance created from an image, adding a thin writable layer, isolated process/mount namespaces, and its own network state.
+
+Question 3
+
+Mutable tag behavior: latest is just a moving pointer to whatever image was last tagged as latest, not a guarantee of a specific release or API contract.
+
+Drift & reproducibility: Two hosts or autoscaling events pulling latest at different times can end up running different OS packages or library versions, making bugs hard to reproduce.
+
+Rollback risk: Without an explicit version tag or @sha256: digest, you cannot reliably tell which exact build was previously live or roll back cleanly.
