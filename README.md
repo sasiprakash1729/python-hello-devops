@@ -86,3 +86,18 @@ docker rm -f web1-def web2-def
   kubectl create namespace capstone
   kubectl config set-context --current --namespace=capstone
   minikube image load hello-app:v2
+
+  ## Question 9: Kubernetes Containers
+* **Manifests:** `k8s/deployment.yaml` (2 replicas, `IfNotPresent`, CPU/memory requests & limits, `/` readiness/liveness probes) and `k8s/service.yaml` (`NodePort` on `30080`).
+* **Probe side effect:** Both readiness and liveness probes hit `/`, so each probe execution increments the visit counter in `visits.txt`.
+* **Commands:**
+  ```bash
+  kubectl apply -f k8s/deployment.yaml -f k8s/service.yaml
+  kubectl get pods -n capstone
+  minikube service hello-service -n capstone --url
+  kubectl scale deployment hello-app --replicas=4 -n capstone
+  kubectl delete pod <pod-name> -n capstone
+  kubectl set image deployment/hello-app hello-app=hello-app:v3 -n capstone
+  kubectl rollout status deployment/hello-app -n capstone
+  kubectl rollout history deployment/hello-app -n capstone
+  kubectl rollout undo deployment/hello-app -n capstone
