@@ -19,3 +19,13 @@ Mutable tag behavior: latest is just a moving pointer to whatever image was last
 Drift & reproducibility: Two hosts or autoscaling events pulling latest at different times can end up running different OS packages or library versions, making bugs hard to reproduce.
 
 Rollback risk: Without an explicit version tag or @sha256: digest, you cannot reliably tell which exact build was previously live or roll back cleanly.
+
+Question 4:
+
+Layer caching & non-root /data: 
+
+Copying requirements.txt and installing dependencies before copying app.py caches the dependency layer across code changes, while running as a non-root user with /data owned by that user keeps execution safer without breaking visits.txt writes.
+
+Docker Hub link:
+
+https://hub.docker.com/repository/docker/sasiprakash1729/hello-app/general
