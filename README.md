@@ -4,7 +4,7 @@ Jira Scrum setup: Organizes the capstone into a Hello DevOps Scrum project with 
 
 Sprint & commit traceability: Tracks progress across To Do, In Progress, and Done on an active sprint board while referencing Jira issue keys (such as HD-2) in Git commit messages so every code and config change maps back to a planned deliverable.
 
-2.(Image vs. Container)
+Question 2: (Image vs. Container)
 
 Add this under your Question 2 section in README.md:
 
