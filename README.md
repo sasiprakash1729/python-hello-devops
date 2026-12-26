@@ -74,3 +74,15 @@ docker rm -f web1-def web2-def
   curl.exe http://localhost:5000
   curl.exe http://localhost:5003
   docker compose down
+
+
+  ## Question 8: Kubernetes on minikube
+* **Commands:**
+  ```powershell
+  minikube start --driver=docker
+  kubectl cluster-info
+  kubectl get nodes
+  kubectl get pods -n kube-system
+  kubectl create namespace capstone
+  kubectl config set-context --current --namespace=capstone
+  minikube image load hello-app:v2
