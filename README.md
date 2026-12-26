@@ -1,35 +1,25 @@
-Question 1: Jira Planning & Traceability
+# DevOps Capstone Project: Python Hello App
 
-Jira Scrum setup: Organizes the capstone into a Hello DevOps Scrum project with a single Deploy Python hello app epic and linked stories/tasks covering Docker, Compose, Kubernetes, Ansible, and Jenkins, each scoped with descriptions, acceptance criteria, priorities, and story points.
+## Question 1: Jira
+* **Jira Scrum setup:** Organizes the capstone into a **Hello DevOps** Scrum project with a single **Deploy Python hello app** epic and linked stories/tasks covering Docker, Compose, Kubernetes, Ansible, and Jenkins, each scoped with descriptions, acceptance criteria, priorities, and story points.
+* **Sprint & commit traceability:** Tracks progress across To Do, In Progress, and Done on an active sprint board while referencing Jira issue keys (such as `HD-2`) in Git commit messages so every code and config change maps back to a planned deliverable.
+* **Screenshots:** `screenshots/q1-backlog.png`, `screenshots/q1-board-start.png`, `screenshots/q1-board-end.png`.
 
-Sprint & commit traceability: Tracks progress across To Do, In Progress, and Done on an active sprint board while referencing Jira issue keys (such as HD-2) in Git commit messages so every code and config change maps back to a planned deliverable.
+## Question 2: Docker Basics
+* **Docker image:** A read-only template containing the application code, runtime, libraries, and layered filesystem needed to start software.
+* **Docker container:** A runnable instance created from an image, adding a thin writable layer, isolated process/mount namespaces, and its own network state.
+* **Screenshots:** `screenshots/q2-running-page.png`, `screenshots/q2-docker-ps.png`.
 
-Question 2: (Image vs. Container)
+## Question 3: Docker Pull
+* **Mutable tag behavior:** `latest` is just a moving pointer to whatever image was last tagged as `latest`, not a guarantee of a specific release or API contract.
+* **Drift & reproducibility:** Two hosts or autoscaling events pulling `latest` at different times can end up running different OS packages or library versions, making bugs hard to reproduce.
+* **Rollback risk:** Without an explicit version tag or `@sha256:` digest, you cannot reliably tell which exact build was previously live or roll back cleanly.
+* **Screenshots:** `screenshots/q3-images-sizes.png`, `screenshots/q3-digest-pull.png`.
 
-Add this under your Question 2 section in README.md:
-
-Docker image: A read-only template containing the application code, runtime, libraries, and layered filesystem needed to start software.
-
-Docker container: A runnable instance created from an image, adding a thin writable layer, isolated process/mount namespaces, and its own network state.
-
-Question 3
-
-Mutable tag behavior: latest is just a moving pointer to whatever image was last tagged as latest, not a guarantee of a specific release or API contract.
-
-Drift & reproducibility: Two hosts or autoscaling events pulling latest at different times can end up running different OS packages or library versions, making bugs hard to reproduce.
-
-Rollback risk: Without an explicit version tag or @sha256: digest, you cannot reliably tell which exact build was previously live or roll back cleanly.
-
-Question 4:
-
-Layer caching & non-root /data: 
-
-Copying requirements.txt and installing dependencies before copying app.py caches the dependency layer across code changes, while running as a non-root user with /data owned by that user keeps execution safer without breaking visits.txt writes.
-
-Docker Hub link:
-
-https://hub.docker.com/repository/docker/sasiprakash1729/hello-app/general
-
+## Question 4: Docker Image
+* **Layer caching & non-root `/data`:** Copying `requirements.txt` and installing dependencies before copying `app.py` caches the dependency layer across code changes, while running as a non-root user with `/data` owned by that user keeps execution safer without breaking `visits.txt` writes.
+* **Docker Hub link:** `https://hub.docker.com/repository/docker/sasiprakash1729/hello-app/general`
+* **Screenshots:** `screenshots/q4-build-v1.png`, `screenshots/q4-build-v2-cache.png`, `screenshots/q4-history.png`, `screenshots/q4-dockerhub.png`.
 
 ## Question 5: Docker Volume
 
@@ -59,19 +49,20 @@ docker run --rm -v "${PWD}:/workspace" python:3.12-slim cat /workspace/bind-test
 # Cleanup temporary container & test file
 docker rm -f hello-vol-2
 Remove-Item bind-test.txt -ErrorAction SilentlyContinue
-'
 
-## Question 5: Docker Volume
+## Question 6: Docker Network
 
-* **Commands:**
-  ```powershell
-  docker network create hello-net
-  docker run -d --name web1 --network hello-net hello-app:v2
-  docker run -d --name web2 --network hello-net hello-app:v2
-  docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
-  docker network inspect hello-net
-  docker rm -f web1 web2
-  docker run -d --name web1-def hello-app:v2
-  docker run -d --name web2-def hello-app:v2
-  docker exec web2-def python -c "import urllib.request; print(urllib.request.urlopen('http://web1-def:5000').read().decode())"
-  docker rm -f web1-def web2-def
+docker network create hello-net
+docker run -d --name web1 --network hello-net hello-app:v2
+docker run -d --name web2 --network hello-net hello-app:v2
+docker exec web2 python -c "import urllib.request; print(urllib.request.urlopen('http://web1:5000').read().decode())"
+docker network inspect hello-net
+docker rm -f web1 web2
+docker run -d --name web1-def hello-app:v2
+docker run -d --name web2-def hello-app:v2
+docker exec web2-def python -c "import urllib.request; print(urllib.request.urlopen('http://web1-def:5000').read().decode())"
+docker rm -f web1-def web2-def
+
+Why name resolution fails on default bridge:
+
+ User-defined bridge networks like hello-net include Docker's embedded DNS server so container names resolve to IPs automatically. The default bridge network does not provide automatic DNS resolution by container name, so http://web1-def:5000 fails to resolve.
