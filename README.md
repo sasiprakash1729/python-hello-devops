@@ -114,3 +114,11 @@ docker rm -f web1-def web2-def
   kubectl wait --for=condition=ready pod -l app=hello-app -n capstone --timeout=90s
   curl -s "$URL"
   kubectl exec -n capstone deploy/hello-app -- cat /config/app-note.txt
+
+  ## Question 11: Ansible Playbook
+* **Files:** `ansible/inventory.ini` (local connection to `localhost`) and `ansible/deploy.yml` (parameterized `image_name`, `image_tag`, `host_port` set to `5002`, directory creation, file copy, image build, container run, and `uri` HTTP 200 check with retries).
+* **Commands:**
+  ```bash
+  ansible-playbook -i ansible/inventory.ini ansible/deploy.yml
+  ansible-playbook -i ansible/inventory.ini ansible/deploy.yml
+  curl -i [http://127.0.0.1:5002/](http://127.0.0.1:5002/)
