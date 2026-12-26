@@ -29,3 +29,33 @@ Copying requirements.txt and installing dependencies before copying app.py cache
 Docker Hub link:
 
 https://hub.docker.com/repository/docker/sasiprakash1729/hello-app/general
+
+
+## Question 5: Docker Volume
+
+**Objective:** Persist the Flask visit counter across container replacements using a named volume, verify live host edits via a bind mount, and compare both storage mechanisms.
+
+### Commands
+```powershell
+# 1. Create named volume and inspect it
+docker volume create hello-data
+docker volume inspect hello-data
+
+# 2. Run app with named volume mounted at /data and call 5 times
+docker run -d --name hello-vol -p 5000:5000 -v hello-data:/data hello-app:v2
+1..5 | ForEach-Object { curl.exe http://localhost:5000 }
+
+# 3. Remove container, start a new one with the same volume, verify count continues (6)
+docker rm -f hello-vol
+docker run -d --name hello-vol-2 -p 5000:5000 -v hello-data:/data hello-app:v2
+curl.exe http://localhost:5000
+
+# 4. Bind mount project folder into python:3.12-slim and verify live host edits
+"initial host note" | Out-File -Encoding utf8 bind-test.txt
+docker run --rm -v "${PWD}:/workspace" python:3.12-slim cat /workspace/bind-test.txt
+"updated on host" | Add-Content -Encoding utf8 bind-test.txt
+docker run --rm -v "${PWD}:/workspace" python:3.12-slim cat /workspace/bind-test.txt
+
+# Cleanup temporary container & test file
+docker rm -f hello-vol-2
+Remove-Item bind-test.txt -ErrorAction SilentlyContinue
