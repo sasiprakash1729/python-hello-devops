@@ -63,3 +63,14 @@ docker run -d --name web1-def hello-app:v2
 docker run -d --name web2-def hello-app:v2
 docker exec web2-def python -c "import urllib.request; print(urllib.request.urlopen('http://web1-def:5000').read().decode())"
 docker rm -f web1-def web2-def
+
+## Question 7: Docker Compose
+* **Config files:** `docker-compose.yml` and `.env` (`GREETING=Hello from Docker Compose`).
+* **Commands:**
+  ```powershell
+  docker compose up -d --build
+  docker compose ps
+  docker compose logs --tail=20
+  curl.exe http://localhost:5000
+  curl.exe http://localhost:5003
+  docker compose down
